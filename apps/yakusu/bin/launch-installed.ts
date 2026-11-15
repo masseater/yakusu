@@ -2,13 +2,13 @@ import { runMain } from "@masseater.dev/node-main";
 import { Duration, Effect, FileSystem, Option, Path, Schedule, String as Str } from "effect";
 import { Argument, Command } from "effect/cli";
 
-import { linux } from "./launch-linux.ts";
-import { macos } from "./launch-macos.ts";
-import { LOG, OUTPUT } from "./launch-target.ts";
-import type { Target } from "./launch-target.ts";
-import { windows } from "./launch-windows.ts";
-import { platform } from "./platform.ts";
-import type { Platform } from "./platform.ts";
+import { linux } from "./lib/launch-linux.ts";
+import { macos } from "./lib/launch-macos.ts";
+import { LOG, OUTPUT } from "./lib/launch-target.ts";
+import type { Target } from "./lib/launch-target.ts";
+import { windows } from "./lib/launch-windows.ts";
+import { platform } from "./lib/platform.ts";
+import type { Platform } from "./lib/platform.ts";
 
 const READY = "model loaded";
 const POLL = Duration.fromInputUnsafe("5 seconds");
