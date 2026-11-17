@@ -5,11 +5,11 @@ use std::process::{Child, ExitStatus};
 use std::sync::Mutex;
 use std::time::Duration;
 
+use super::{Runtime, spawn_server};
+use crate::entities::engine::{
+    Direction, Form, Lang, Model, Server, ensure, start as start_server, translate,
+};
 use reqwest::StatusCode;
-use yakusu::model::{self, Model};
-use yakusu::prompt::{Direction, Form, Lang};
-use yakusu::server::{self, Server};
-use yakusu::{Runtime, spawn_server, translate};
 
 #[derive(Default)]
 struct Process {
@@ -50,7 +50,7 @@ struct Running {
 async fn start() -> Running {
     let resources = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("resources");
     let runtime = Runtime::in_directory(&resources);
-    let model = model::ensure(
+    let model = ensure(
         &reqwest::Client::new(),
         &Model::plamo(),
         &resources.join("models"),
@@ -60,7 +60,7 @@ async fn start() -> Running {
     .unwrap();
     let log = File::create(std::env::temp_dir().join("yakusu-engine-test.log")).unwrap();
     let process = Mutex::new(Process::default());
-    let server = server::start(
+    let server = start_server(
         Duration::from_mins(2),
         |launch| {
             let child = spawn_server(&runtime, &model, launch, log.try_clone()?)?;
@@ -83,7 +83,7 @@ fn lang(code: &str) -> Lang {
 
 async fn run(running: &Running, direction: &Direction, text: &str) -> String {
     let mut output = String::new();
-    translate::translate(
+    translate(
         direction,
         text,
         |prompt, max_tokens| running.server.complete(&prompt, max_tokens),

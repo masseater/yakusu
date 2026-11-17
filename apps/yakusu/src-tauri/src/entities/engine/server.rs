@@ -10,8 +10,8 @@ use futures_util::{Stream, StreamExt, TryStreamExt, stream};
 use reqwest::{Method, RequestBuilder, StatusCode};
 use serde::{Deserialize, Serialize};
 
-use crate::prompt::STOP;
-use crate::translate::Error;
+use super::prompt::STOP;
+use super::translate::Error;
 
 const HOST: Ipv4Addr = Ipv4Addr::LOCALHOST;
 const CONTEXT_TOKENS: &str = "16384";
@@ -70,6 +70,7 @@ impl Launch {
     }
 
     #[must_use]
+    #[cfg(test)]
     pub const fn port(&self) -> u16 {
         self.port
     }

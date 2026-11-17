@@ -3,8 +3,8 @@ use std::pin::pin;
 
 use futures_util::{Stream, StreamExt};
 
-use crate::chunk::{self, Part};
-use crate::prompt::{self, Direction, Invalid, Pair};
+use super::prompt::{self, Direction, Invalid, Pair};
+use crate::shared::lib::{CHUNK_CHARS, Part, split};
 
 const MAX_TOKENS: usize = 8192;
 const TOKENS_PER_CHAR: usize = 3;
@@ -49,7 +49,7 @@ where
     Deltas: Stream<Item = Result<String, Error>>,
 {
     let mut previous: Option<Pair> = None;
-    for part in chunk::split(text, chunk::CHUNK_CHARS) {
+    for part in split(text, CHUNK_CHARS) {
         match part {
             Part::Space(space) => emit(space.to_owned()),
             Part::Text(source) => {
@@ -78,7 +78,7 @@ mod tests {
     use futures_util::stream;
 
     use super::*;
-    use crate::prompt::Lang;
+    use crate::entities::engine::Lang;
 
     fn to_english() -> Direction {
         Direction {
