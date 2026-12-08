@@ -1,7 +1,7 @@
 import { Option, pipe } from "effect";
 
-import type { Direction, LanguageCode, Selection, Source } from "#/entities/language/index.ts";
-import { otherOf } from "#/entities/language/index.ts";
+import type { Direction, LanguageCode, Selection, Source } from "#/shared/language/index.ts";
+import { otherOf } from "#/shared/language/index.ts";
 
 const swappedTarget = ({
   source,

@@ -1,5 +1,5 @@
-import { otherOf, useSelect, useSelection } from "#/entities/language/index.ts";
-import type { LanguageCode, Selection, Source } from "#/entities/language/index.ts";
+import { otherOf, useSelect, useSelection } from "#/shared/language/index.ts";
+import type { LanguageCode, Selection, Source } from "#/shared/language/index.ts";
 
 const otherSideOf = ({
   current,

@@ -8,8 +8,8 @@ import {
   FORM_OPTIONS,
   useFormChoice,
   useSetFormChoice,
-} from "#/entities/translation/index.ts";
-import type { FormChoice } from "#/entities/translation/index.ts";
+} from "#/shared/translation/index.ts";
+import type { FormChoice } from "#/shared/translation/index.ts";
 
 import { FormChoiceItem } from "./form-choice-item.tsx";
 

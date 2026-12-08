@@ -1,9 +1,9 @@
 import { useCallback } from "react";
 import type { ReactNode } from "react";
 
-import { languageName, useSource } from "#/entities/language/index.ts";
-import type { LanguageCode } from "#/entities/language/index.ts";
 import { useChooseSource } from "#/features/pick-language/model/choose.ts";
+import { languageName, useSource } from "#/shared/language/index.ts";
+import type { LanguageCode } from "#/shared/language/index.ts";
 
 import { LanguageTab } from "./language-tab.tsx";
 

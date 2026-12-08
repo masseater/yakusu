@@ -4,7 +4,7 @@ import { QueryClient } from "@tanstack/react-query";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
-import { TranslatorPage } from "#/pages/translator/index.ts";
+import { TranslatorPage } from "#/app/translator/index.ts";
 import { tauriEngine } from "#/shared/api/index.ts";
 
 import { Providers } from "./state.tsx";
