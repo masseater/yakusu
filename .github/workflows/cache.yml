@@ -32,7 +32,7 @@ jobs:
           cache: "true"
           save: "false"
           session-path: "true"
-          native: "false"
+          native: "true"
           tools: ""
           rust-cache: "false"
           sccache: "true"
