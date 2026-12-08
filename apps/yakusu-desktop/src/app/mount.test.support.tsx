@@ -5,7 +5,7 @@ import { createRoot } from "react-dom/client";
 import type { Root } from "react-dom/client";
 
 import { Providers } from "#/app/state.tsx";
-import { TranslatorPage } from "#/pages/translator/index.ts";
+import { TranslatorPage } from "#/app/translator/index.ts";
 import type { Engine } from "#/shared/api/index.ts";
 
 import styles from "#/app/styles.css?inline";

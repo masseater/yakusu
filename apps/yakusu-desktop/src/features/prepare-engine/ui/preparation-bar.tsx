@@ -1,7 +1,7 @@
 import { Button } from "@r_masseater/masseater-utils/ui/button";
 import type { ReactNode } from "react";
 
-import { usePreparation, amountOf } from "#/entities/engine/index.ts";
+import { usePreparation, amountOf } from "#/shared/engine/index.ts";
 
 const DOWNLOADING = "モデルを取得中";
 

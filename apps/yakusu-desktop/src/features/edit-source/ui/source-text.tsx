@@ -2,12 +2,7 @@ import { Option } from "effect";
 import { useCallback } from "react";
 import type { ChangeEvent, ReactNode } from "react";
 
-import {
-  MAX_CHARACTERS,
-  useDirection,
-  useDraft,
-  useSetDraft,
-} from "#/entities/translation/index.ts";
+import { MAX_CHARACTERS, useDirection, useDraft, useSetDraft } from "#/shared/translation/index.ts";
 
 const LABEL = "原文";
 

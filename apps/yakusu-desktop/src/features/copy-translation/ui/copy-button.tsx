@@ -2,8 +2,8 @@ import { Button } from "@r_masseater/masseater-utils/ui/button";
 import { useCallback } from "react";
 import type { ReactNode } from "react";
 
-import { useTranslation } from "#/entities/translation/index.ts";
 import { useCopyText } from "#/features/copy-translation/model/copy.ts";
+import { useTranslation } from "#/shared/translation/index.ts";
 
 import { CopyIcon } from "./copy-icon.tsx";
 import { CopyStatus } from "./copy-status.tsx";

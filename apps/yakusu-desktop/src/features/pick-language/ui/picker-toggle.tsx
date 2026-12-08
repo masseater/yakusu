@@ -2,8 +2,8 @@ import { Button } from "@r_masseater/masseater-utils/ui/button";
 import { useCallback } from "react";
 import type { ReactNode } from "react";
 
-import { usePicker, useSetPicker } from "#/entities/language/index.ts";
-import type { Side } from "#/entities/language/index.ts";
+import { usePicker, useSetPicker } from "#/shared/language/index.ts";
+import type { Side } from "#/shared/language/index.ts";
 
 import { Chevron } from "./chevron.tsx";
 

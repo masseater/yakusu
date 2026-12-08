@@ -2,8 +2,8 @@ import { useAtomSet, useAtomValue } from "@effect/atom-react";
 import { Array, String, pipe } from "effect";
 import { Atom } from "effect/reactivity";
 
-import type { Language } from "#/entities/language/index.ts";
-import { useSetPicker } from "#/entities/language/index.ts";
+import type { Language } from "#/shared/language/index.ts";
+import { useSetPicker } from "#/shared/language/index.ts";
 
 const queryAtom = Atom.make("");
 
