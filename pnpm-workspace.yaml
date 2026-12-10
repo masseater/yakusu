@@ -25,8 +25,8 @@ catalog:
   "@opentelemetry/browser-sdk": 0.9.1
   "@opentelemetry/browser-instrumentation": 0.12.1
   "@effect/platform-node": 4.2.0
-  "@r_masseater/masseater-utils": 0.13.0
-  "@r_masseater/msch": 0.160.2
+  "@r_masseater/masseater-utils": 0.20.1
+  "@r_masseater/msch": 0.166.0
   "@effect/vitest": 4.2.0
   "@types/node": 26.6.11
   vite: npm:@voidzero-dev/vite-plus-core@8.4.0
@@ -148,4 +148,4 @@ minimumReleaseAgeExclude:
 cargo:
   enabled: true
 configDependencies:
-  "@r_masseater/masseater-utils": 0.13.0
+  "@r_masseater/masseater-utils": 0.20.1

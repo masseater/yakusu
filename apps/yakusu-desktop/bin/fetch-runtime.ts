@@ -1,3 +1,3 @@
-import { runFetchRuntime } from "#/app/fetch-runtime-command.ts";
+import { runFetchRuntime } from "#/fetch-runtime-command.ts";
 
 runFetchRuntime();

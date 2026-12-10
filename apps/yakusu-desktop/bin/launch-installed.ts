@@ -1,3 +1,3 @@
-import { runLaunchInstalled } from "#/app/launch-installed-command.ts";
+import { runLaunchInstalled } from "#/launch-installed-command.ts";
 
 runLaunchInstalled();
