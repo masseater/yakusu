@@ -1,4 +1,4 @@
-import { Array as Arr, Effect, FileSystem, Path, String as Str, pipe } from "effect";
+import { Array as Arr, Effect, FileSystem, Option, Path, String as Str, pipe } from "effect";
 import type { PlatformError } from "effect";
 
 /** @hime5 yakusu-desktop.fetch-runtime.closure.license-prefix */
@@ -7,8 +7,10 @@ const LICENSE_PREFIX = "LICENSE-";
 const SERVERS = ["llama-server", "llama-server.exe"];
 /** @hime5 yakusu-desktop.fetch-runtime.closure.cpu-backend-prefix */
 const CPU_BACKEND = "ggml-cpu";
-/** @hime5 yakusu-desktop.fetch-runtime.closure.library-pattern */
-const LIBRARY = /\.(?:so(?:\.\d+)*|dylib|dll)$/u;
+/** @hime5 yakusu-desktop.fetch-runtime.closure.library-extensions */
+const LIBRARY_EXTENSIONS: readonly string[] = [".dylib", ".dll"];
+/** @hime5 yakusu-desktop.fetch-runtime.closure.so-segment */
+const SO_SEGMENT = "so";
 
 /** @hime5 yakusu-desktop.fetch-runtime.closure.binary-decoder */
 const decoder = new TextDecoder("latin1");
@@ -30,10 +32,31 @@ type Growth = Readonly<{
   candidates: readonly string[];
 }>;
 
+const isAsciiDigits = (segment: string): boolean =>
+  Str.isNonEmpty(segment) &&
+  pipe(
+    Str.split(segment, ""),
+    Arr.every((ch) => ch >= "0" && ch <= "9"),
+  );
+
+const isVersionedSharedObject = (name: string): boolean =>
+  pipe(
+    Str.split(name, "."),
+    Arr.tail,
+    Option.flatMap(Arr.findLast((part) => !isAsciiDigits(part))),
+    Option.contains(SO_SEGMENT),
+  );
+
+const isSharedLibraryName = (name: string): boolean =>
+  pipe(
+    LIBRARY_EXTENSIONS,
+    Arr.some((extension) => Str.endsWith(extension)(name)),
+  ) || isVersionedSharedObject(name);
+
 const isServer = (name: string): boolean =>
   pipe(SERVERS, Arr.contains(name)) || Str.includes(CPU_BACKEND)(name);
 
-const isLibrary = (name: string): boolean => LIBRARY.test(name) && !isServer(name);
+const isLibrary = (name: string): boolean => isSharedLibraryName(name) && !isServer(name);
 
 const licenseName = (name: string): string =>
   `${Str.replace(LICENSE_PREFIX, "")(name)}-LICENSE.txt`;
