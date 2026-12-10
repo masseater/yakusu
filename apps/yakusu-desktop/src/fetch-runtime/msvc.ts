@@ -11,12 +11,12 @@ const SYSTEM32 = String.raw`C:\Windows\System32`;
 const CRT = "VC/Redist/MSVC/*/x64/Microsoft.VC*.CRT";
 /** @hime5 yakusu-desktop.fetch-runtime.msvc.dumpbin-glob */
 const DUMPBIN = "VC/Tools/MSVC/*/bin/Hostx64/x64/dumpbin.exe";
-/** @hime5 yakusu-desktop.fetch-runtime.msvc.dependent-pattern */
-const DEPENDENT = /^ +\S+\.dll$/iu;
-/** @hime5 yakusu-desktop.fetch-runtime.msvc.binary-pattern */
-const BINARY = /\.(?:exe|dll)$/iu;
-/** @hime5 yakusu-desktop.fetch-runtime.msvc.api-set-pattern */
-const API_SET = /^(?:api|ext)-ms-win-/iu;
+/** @hime5 yakusu-desktop.fetch-runtime.msvc.dll-extension */
+const DLL_EXTENSION = ".dll";
+/** @hime5 yakusu-desktop.fetch-runtime.msvc.binary-extensions */
+const BINARY_EXTENSIONS: readonly string[] = [".exe", DLL_EXTENSION];
+/** @hime5 yakusu-desktop.fetch-runtime.msvc.api-set-prefixes */
+const API_SET_PREFIXES: readonly string[] = ["api-ms-win-", "ext-ms-win-"];
 
 /**
  * @hime5 yakusu-desktop.fetch-runtime.msvc.tools
@@ -50,6 +50,41 @@ const latest = Effect.fn("msvc.latest")(function* latest(pattern: string) {
   return last.value;
 });
 
+const isWhitespaceChar = (ch: string): boolean => Str.isEmpty(Str.trim(ch));
+
+const isDependentLine = (line: string): boolean => {
+  if (!Str.startsWith(" ")(line)) {
+    return false;
+  }
+  const rest = pipe(
+    Str.split(line, ""),
+    Arr.dropWhile((ch) => ch === " "),
+    Arr.join(""),
+  );
+  const lower = Str.toLowerCase(rest);
+  return (
+    rest.length > DLL_EXTENSION.length &&
+    Str.endsWith(DLL_EXTENSION)(lower) &&
+    !pipe(Str.split(rest, ""), Arr.some(isWhitespaceChar))
+  );
+};
+
+const isBinaryName = (name: string): boolean => {
+  const lower = Str.toLowerCase(name);
+  return pipe(
+    BINARY_EXTENSIONS,
+    Arr.some((extension) => Str.endsWith(extension)(lower)),
+  );
+};
+
+const isApiSetName = (name: string): boolean => {
+  const lower = Str.toLowerCase(name);
+  return pipe(
+    API_SET_PREFIXES,
+    Arr.some((prefix) => Str.startsWith(prefix)(lower)),
+  );
+};
+
 const dependents = Effect.fn("msvc.dependents")(function* dependents(
   dumpbin: string,
   file: string,
@@ -57,7 +92,7 @@ const dependents = Effect.fn("msvc.dependents")(function* dependents(
   const listed = yield* outputOf({ command: dumpbin, args: ["-nologo", "-dependents", file] });
   return pipe(
     linesOf(listed),
-    Arr.filter((line) => DEPENDENT.test(line)),
+    Arr.filter(isDependentLine),
     Arr.map((line): Dependent => ({ file, name: Str.trim(line) })),
   );
 });
@@ -69,13 +104,10 @@ const allDependents = Effect.fn("msvc.allDependents")(function* allDependents(
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const names = yield* fileSystem.readDirectory(llama);
-  const listed = yield* pipe(
-    names,
-    Arr.filter((name) => BINARY.test(name)),
-    (items) =>
-      Effect.forEach(items, (name) => dependents(dumpbin, path.join(llama, name)), {
-        concurrency: 1,
-      }),
+  const listed = yield* pipe(names, Arr.filter(isBinaryName), (items) =>
+    Effect.forEach(items, (name) => dependents(dumpbin, path.join(llama, name)), {
+      concurrency: 1,
+    }),
   );
   return Arr.flatten(listed);
 });
@@ -143,7 +175,7 @@ const requireShipped = Effect.fn("msvc.requireShipped")(function* requireShipped
   const listed = yield* allDependents(llama, dumpbin);
   const checked = pipe(
     listed,
-    Arr.filter(({ name }) => !API_SET.test(name)),
+    Arr.filter(({ name }) => !isApiSetName(name)),
   );
   const flags = yield* Effect.forEach(checked, ({ name }) => foreign(llama, name), {
     concurrency: 1,

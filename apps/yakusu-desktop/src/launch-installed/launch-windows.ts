@@ -15,8 +15,16 @@ import type { Target } from "./launch-target.ts";
 
 /** @hime5 yakusu-desktop.launch-installed.windows.executable */
 const EXECUTABLE = "yakusu.exe";
-/** @hime5 yakusu-desktop.launch-installed.windows.process-pattern */
-const PROCESS = /yakusu|llama-server/iu;
+/** @hime5 yakusu-desktop.launch-installed.windows.process-names */
+const PROCESS_NAMES: readonly string[] = ["yakusu", "llama-server"];
+
+const isTrackedProcess = (line: string): boolean => {
+  const lower = Str.toLowerCase(line);
+  return pipe(
+    PROCESS_NAMES,
+    Arr.some((name) => Str.includes(name)(lower)),
+  );
+};
 
 const powershell = (script: string): ReturnType<typeof succeed> =>
   succeed({ file: "powershell", args: ["-NoProfile", "-Command", script] });
@@ -68,11 +76,7 @@ const screenshot = (file: string): ReturnType<typeof powershell> =>
 
 /** @hime5 yakusu-desktop.launch-installed.windows.processes */
 const processes = Effect.map(capture({ file: "tasklist", args: [] }), (listed) =>
-  pipe(
-    Str.split(listed, "\n"),
-    Arr.filter((line) => PROCESS.test(line)),
-    Arr.join("\n"),
-  ),
+  pipe(Str.split(listed, "\n"), Arr.filter(isTrackedProcess), Arr.join("\n")),
 );
 
 /** @internal */
