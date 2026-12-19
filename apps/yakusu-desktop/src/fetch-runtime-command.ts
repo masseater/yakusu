@@ -114,5 +114,5 @@ const command = Command.make("fetch-runtime", { target: platform }, ({ target })
 );
 
 export const runFetchRuntime = (): void => {
-  runMain("yakusu-fetch-runtime")(Command.run(command, { version: "0.0.0" }));
+  command.pipe(Command.run({ version: "0.0.0" }), runMain("yakusu-fetch-runtime"));
 };
