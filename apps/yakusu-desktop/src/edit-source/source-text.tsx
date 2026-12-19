@@ -21,7 +21,10 @@ export const SourceText = (): ReactNode => {
     <textarea
       aria-label={LABEL}
       className="min-h-56 flex-1 resize-none bg-transparent py-5 pr-14 pl-6 text-2xl leading-relaxed outline-none"
-      lang={Option.getOrUndefined(Option.orElse(source, () => detected))}
+      lang={source.pipe(
+        Option.orElse(() => detected),
+        Option.getOrUndefined,
+      )}
       maxLength={MAX_CHARACTERS}
       spellCheck={false}
       value={draft}

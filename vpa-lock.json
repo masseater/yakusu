@@ -1,5 +1,6 @@
 {
   "https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v0.166.0/otelcol_0.166.0_linux_amd64.tar.gz": "b2feb1185c156dc9def40d800afe58977bc2c85b2560274147a4f631f3e0deda",
+  "https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v0.167.0/otelcol_0.167.0_linux_amd64.tar.gz": "e8a6ff7207221f7db70772c3eb9fdacee8d90153c8809fb34cfc2bf3037b02b2",
   "https://github.com/open-telemetry/weaver/releases/download/v0.28.0/weaver-x86_64-unknown-linux-gnu.tar.xz": "9878e2d56ad82ae441b0b527377a4f6001ae19f4af362fb0a4d951884f59ab61",
   "https://github.com/open-telemetry/weaver/releases/download/v0.29.0/weaver-aarch64-apple-darwin.tar.xz": "ced60fe9bf254db9105687f43abe6cb6722c9c1dfe0e777f632a69a84a0fda20",
   "https://github.com/open-telemetry/weaver/releases/download/v0.29.0/weaver-aarch64-unknown-linux-gnu.tar.xz": "bbafa201933209a192b19fdeab59593f58d0ee8d618e6ca3dae4132a037f91f6",

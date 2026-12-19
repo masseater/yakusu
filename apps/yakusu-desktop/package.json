@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@effect/atom-react": "catalog:stack",
+    "@fontsource-variable/roboto-flex": "catalog:",
     "@opentelemetry/browser-instrumentation": "catalog:",
     "@opentelemetry/browser-sdk": "catalog:",
     "@opentelemetry/exporter-logs-otlp-http": "catalog:",
@@ -16,6 +17,7 @@
     "@opentelemetry/sdk-logs": "catalog:",
     "@opentelemetry/sdk-trace": "catalog:",
     "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/react-ui": "catalog:",
     "@tanstack/react-query": "catalog:stack",
     "@tauri-apps/api": "catalog:",
     "class-variance-authority": "catalog:",
@@ -27,7 +29,8 @@
     "react-dom": "catalog:",
     "scheduler": "catalog:",
     "tailwind-merge": "catalog:",
-    "tailwindcss": "catalog:stack"
+    "tailwindcss": "catalog:stack",
+    "tw-animate-css": "catalog:"
   },
   "devDependencies": {
     "@effect/platform-node": "catalog:",

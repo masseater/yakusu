@@ -1,4 +1,4 @@
-import { PageFooter } from "@r_masseater/masseater-utils/ui/page-footer";
+import { PageFooter } from "@r_masseater/react-ui/page-footer";
 import type { ReactNode } from "react";
 
 /** @hime5 yakusu-desktop.translator.credit-label */
